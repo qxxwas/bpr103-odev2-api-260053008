@@ -1,6 +1,7 @@
 ﻿import express from "express";
 import cors from "cors";
 import { urunleriOku } from "./depo.js";
+import { KATEGORILER } from "./denetim.js";
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -14,13 +15,120 @@ app.use(express.json());
 app.get("/", (req, res) => {
     res.json({
         ad: "LUNARA Beach Cafe API",
-        yollar: ["GET /api/urunler"]
+        yollar: [
+            "GET /api/urunler",
+            "GET /api/urunler/istatistik",
+            "GET /api/urunler/:id"
+        ]
     });
 });
 
 app.get("/api/urunler", async (req, res, next) => {
     try {
-        res.json(await urunleriOku());
+        let urunler = await urunleriOku();
+        const { kategori, ara, vejetaryen, stokta, enFazlaFiyat, sirala } = req.query;
+
+        if (kategori !== undefined) {
+            if (!KATEGORILER.includes(kategori)) {
+                return res.status(400).json({ hata: "Geçersiz kategori." });
+            }
+            urunler = urunler.filter(u => u.kategori === kategori);
+        }
+
+        if (ara !== undefined) {
+            if (typeof ara !== "string") {
+                return res.status(400).json({ hata: "Geçersiz arama." });
+            }
+            const metin = ara.toLocaleLowerCase("tr");
+            urunler = urunler.filter(u =>
+                u.ad.toLocaleLowerCase("tr").includes(metin) ||
+                u.aciklama.toLocaleLowerCase("tr").includes(metin)
+            );
+        }
+
+        if (vejetaryen !== undefined) {
+            if (vejetaryen !== "true") {
+                return res.status(400).json({ hata: "Geçersiz vejetaryen filtresi." });
+            }
+            urunler = urunler.filter(u => u.vejetaryen);
+        }
+
+        if (stokta !== undefined) {
+            if (stokta !== "true") {
+                return res.status(400).json({ hata: "Geçersiz stok filtresi." });
+            }
+            urunler = urunler.filter(u => u.stokta);
+        }
+
+        if (enFazlaFiyat !== undefined) {
+            if (typeof enFazlaFiyat !== "string" ||
+                enFazlaFiyat.trim() === "" ||
+                !Number.isFinite(Number(enFazlaFiyat))) {
+                return res.status(400).json({ hata: "Geçersiz fiyat." });
+            }
+            urunler = urunler.filter(u => u.fiyat <= Number(enFazlaFiyat));
+        }
+
+        if (sirala !== undefined) {
+            if (sirala === "fiyat-artan") {
+                urunler = [...urunler].sort((a, b) => a.fiyat - b.fiyat);
+            } else if (sirala === "fiyat-azalan") {
+                urunler = [...urunler].sort((a, b) => b.fiyat - a.fiyat);
+            } else {
+                return res.status(400).json({ hata: "Geçersiz sıralama." });
+            }
+        }
+
+        res.json(urunler);
+    } catch (hata) {
+        next(hata);
+    }
+});
+
+app.get("/api/urunler/istatistik", async (req, res, next) => {
+    try {
+        const urunler = await urunleriOku();
+        const kategoriler = {};
+        let toplam = 0;
+        let stoktaOlmayan = 0;
+
+        for (const kategori of KATEGORILER) {
+            kategoriler[kategori] = 0;
+        }
+
+        for (const urun of urunler) {
+            toplam += urun.fiyat;
+            kategoriler[urun.kategori]++;
+            if (!urun.stokta) stoktaOlmayan++;
+        }
+
+        res.json({
+            urunSayisi: urunler.length,
+            ortalamaFiyat: urunler.length ? Math.round(toplam / urunler.length) : 0,
+            stoktaOlmayan,
+            kategoriler
+        });
+    } catch (hata) {
+        next(hata);
+    }
+});
+
+app.get("/api/urunler/:id", async (req, res, next) => {
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isInteger(id) || id < 1) {
+            return res.status(400).json({ hata: "Geçersiz ürün numarası." });
+        }
+
+        const urunler = await urunleriOku();
+        const urun = urunler.find(u => u.id === id);
+
+        if (!urun) {
+            return res.status(404).json({ hata: "Ürün bulunamadı." });
+        }
+
+        res.json(urun);
     } catch (hata) {
         next(hata);
     }
