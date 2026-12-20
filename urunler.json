@@ -1,0 +1,218 @@
+[
+  {
+    "id": 1,
+    "ad": "Lunara Signature Espresso",
+    "kategori": "sicak-kahve",
+    "fiyat": 95,
+    "aciklama": "Etiyopya ve Kolombiya çekirdeklerinden çift shot, yoğun ve kadifemsi krema.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 2,
+    "ad": "Altın Kakuleli Latte",
+    "kategori": "sicak-kahve",
+    "fiyat": 145,
+    "aciklama": "Taze çekilmiş espresso, ipeksi sıcak süt ve hafif kakule ile zerdeçal dokunuşu.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 3,
+    "ad": "Akdeniz Cortado",
+    "kategori": "sicak-kahve",
+    "fiyat": 120,
+    "aciklama": "Eşit oranda çift shot espresso ve buharla ısıtılmış pürüzsüz süt dengesi.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 4,
+    "ad": "Kumda Damla Sakızlı Türk Kahvesi",
+    "kategori": "sicak-kahve",
+    "fiyat": 110,
+    "aciklama": "Orta kavrum çekirdekten bakır cezvede hazırlanmış, gül lokumu eşliğinde.",
+    "vejetaryen": true,
+    "stokta": false
+  },
+  {
+    "id": 5,
+    "ad": "Buzlu Americano",
+    "kategori": "soguk-kahve",
+    "fiyat": 125,
+    "aciklama": "Kristal buz ve soğuk su üzerine taze çekilmiş çift shot özel harman espresso.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 6,
+    "ad": "Alanya Portakallı Cold Brew",
+    "kategori": "soguk-kahve",
+    "fiyat": 165,
+    "aciklama": "18 saat soğuk demlenen kahve ve taze sıkılmış Alanya portakal dilimleri.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 7,
+    "ad": "Buzlu Spanish Latte",
+    "kategori": "soguk-kahve",
+    "fiyat": 160,
+    "aciklama": "Yoğun espresso, soğuk süt ve hafif karamelize edilmiş yoğunlaştırılmış süt.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 8,
+    "ad": "Biberiyeli Espresso Tonic",
+    "kategori": "soguk-kahve",
+    "fiyat": 170,
+    "aciklama": "Soğuk tonik, misket limonu kabuğu, taze biberiye dalı ve çift shot espresso.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 9,
+    "ad": "Fransız Tereyağlı Kruvasan",
+    "kategori": "kahvalti",
+    "fiyat": 135,
+    "aciklama": "Her sabah taş fırından sıcak çıkan, kat kat çıtır el yapımı tereyağlı kruvasan.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 10,
+    "ad": "Poşe Yumurta & Avokado Tost",
+    "kategori": "kahvalti",
+    "fiyat": 265,
+    "aciklama": "Ekşi maya ekmeği üzerinde ezilmiş avokado, poşe yumurta ve çörek otu.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 11,
+    "ad": "Lunara Sahil Kahvaltı Tabağı",
+    "kategori": "kahvalti",
+    "fiyat": 390,
+    "aciklama": "Ezine peyniri, Akdeniz zeytinleri, bal-kaymak, çeri domates ve sıcak simit.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 12,
+    "ad": "Fırınlanmış Bademli Kruvasan",
+    "kategori": "kahvalti",
+    "fiyat": 175,
+    "aciklama": "İçi badem kremasıyla doldurulmuş, üzeri kavrulmuş file bademli kruvasan.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 13,
+    "ad": "Orman Meyveli San Sebastian",
+    "kategori": "tatli",
+    "fiyat": 230,
+    "aciklama": "İçi akışkan yanık cheesecake, ev yapımı frambuaz ve böğürtlen sosuyla.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 14,
+    "ad": "Antep Fıstıklı Tiramisu",
+    "kategori": "tatli",
+    "fiyat": 240,
+    "aciklama": "Mascarpone kreması, espresso ile ıslatılmış kedi dili ve kavrulmuş Antep fıstığı.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 15,
+    "ad": "Alanya Limonlu Mereng Tart",
+    "kategori": "tatli",
+    "fiyat": 195,
+    "aciklama": "Kıtır badem hamuru içinde ferah limon kreması ve hafif karamelize mereng.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 16,
+    "ad": "Sıcak Bitter Çikolatalı Sufle",
+    "kategori": "tatli",
+    "fiyat": 225,
+    "aciklama": "%70 Belçika bitter çikolatası ve yanında vanilya çubuklu dondurma ile.",
+    "vejetaryen": true,
+    "stokta": false
+  },
+  {
+    "id": 17,
+    "ad": "Hibiskus & Nane Limonata",
+    "kategori": "soguk-icecek",
+    "fiyat": 135,
+    "aciklama": "Soğuk demlenmiş hibiskus çiçeği, taze sıkılmış limon suyu ve bahçe nanesi.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 18,
+    "ad": "Akdeniz Nar Spritz (Alkolsüz)",
+    "kategori": "soguk-icecek",
+    "fiyat": 155,
+    "aciklama": "Taze sıkılmış nar suyu, misket limonu, taze biberiye ve doğal maden suyu.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 19,
+    "ad": "Buzlu Hindistan Cevizli Matcha",
+    "kategori": "soguk-icecek",
+    "fiyat": 175,
+    "aciklama": "Seremoni kalitesinde Japon matcha çayı ve soğutulmuş hindistan cevizi sütü.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 20,
+    "ad": "Ev Yapımı Şeftalili Soğuk Çay",
+    "kategori": "soguk-icecek",
+    "fiyat": 130,
+    "aciklama": "Beyaz çay demlemesi, taze şeftali püresi ve ince limon dilimleri.",
+    "vejetaryen": true,
+    "stokta": true
+  },
+  {
+    "id": 21,
+    "ad": "Hindi & Burrata Bruschetta",
+    "kategori": "atistirmalik",
+    "fiyat": 280,
+    "aciklama": "Pişmiş hindi eti ile Kızarmış ekşi maya ekmeği üzerinde taze burrata, sızma zeytinyağı ve fesleğen.",
+    "vejetaryen": false,
+    "stokta": true
+  },
+  {
+    "id": 22,
+    "ad": "Tavuklu Hellim Kinoa Kasesi",
+    "kategori": "atistirmalik",
+    "fiyat": 310,
+    "aciklama": "Pişmiş tavuk eti ile Üç renkli kinoa, ızgara hellim, çeri domates, avokado ve nar ekşili sos.",
+    "vejetaryen": false,
+    "stokta": true
+  },
+  {
+    "id": 23,
+    "ad": "Tavuklu Mozzarella Panini",
+    "kategori": "atistirmalik",
+    "fiyat": 255,
+    "aciklama": "Pişmiş tavuk eti ile Sıcak basılmış ciabatta ekmeğinde taze mozzarella, domates ve fesleğen pesto.",
+    "vejetaryen": false,
+    "stokta": true
+  },
+  {
+    "id": 24,
+    "ad": "Akdeniz Mezze & Zeytin Tabağı",
+    "kategori": "atistirmalik",
+    "fiyat": 210,
+    "aciklama": "Kırma yeşil zeytin, kurutulmuş domates ezmesi, kekik yağı ve kıtır grissini.",
+    "vejetaryen": true,
+    "stokta": true
+  }
+]
