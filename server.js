@@ -1,7 +1,7 @@
-﻿import express from "express";
+import express from "express";
 import cors from "cors";
-import { urunleriOku } from "./depo.js";
-import { KATEGORILER } from "./denetim.js";
+import { urunleriOku, urunleriYaz } from "./depo.js";
+import { KATEGORILER, urunDenetle } from "./denetim.js";
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -129,6 +129,37 @@ app.get("/api/urunler/:id", async (req, res, next) => {
         }
 
         res.json(urun);
+    } catch (hata) {
+        next(hata);
+    }
+});
+
+app.post("/api/urunler", async (req, res, next) => {
+    try {
+        const veri = req.body || {};
+        const hatalar = urunDenetle(veri);
+
+        if (hatalar.length) {
+            return res.status(400).json({
+                hata: "Gecersiz urun bilgileri.",
+                ayrintilar: hatalar
+            });
+        }
+
+        const urunler = await urunleriOku();
+        const urun = {
+            id: Math.max(0, ...urunler.map(u => u.id)) + 1,
+            ad: veri.ad.trim(),
+            kategori: veri.kategori,
+            fiyat: veri.fiyat,
+            aciklama: veri.aciklama.trim(),
+            vejetaryen: veri.vejetaryen,
+            stokta: veri.stokta
+        };
+
+        urunler.push(urun);
+        await urunleriYaz(urunler);
+        res.status(201).json(urun);
     } catch (hata) {
         next(hata);
     }
