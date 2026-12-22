@@ -1,4 +1,4 @@
-﻿# BPR 103 Ödev 2 – Kafe Sipariş Sistemi
+# BPR 103 Ödev 2 – Kafe Sipariş Sistemi
 
 - Ders Kodu: BPR 103
 - Ders Adı: Web Tasarımı ve Kodlama
@@ -12,7 +12,7 @@
 - GitHub Kullanıcı Adı: qxxwas
 - GitHub Repo Linki: https://github.com/qxxwas/bpr103-odev2-api-260053008, https://github.com/qxxwas/bpr103-odev2-web-260053008
 - Yayın Adresi (Ön Yüz): https://qxxwas.github.io/bpr103-odev2-web-260053008/
-- API Adresi: Henüz yayınlanmadı
+- API Adresi: https://lunara-cafe-api.onrender.com
 
 ## LUNARA Beach Cafe API
 
@@ -53,3 +53,7 @@ hazirlaniyor -> hazir -> teslim-edildi
 
 Sipariş tutarı sunucuda hesaplanır.
 Sadece hazırlanan siparişler iptal edilebilir.
+
+## Canli Yayin Adresleri
+- API: https://lunara-cafe-api.onrender.com
+- WEB: https://qxxwas.github.io/bpr103-odev2-web-260053008/
