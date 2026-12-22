@@ -291,6 +291,101 @@ app.post("/api/siparisler", async (req, res, next) => {
     }
 });
 
+const DURUMLAR = ["hazirlaniyor", "hazir", "teslim-edildi"];
+
+app.get("/api/siparisler", async (req, res, next) => {
+    try {
+        let siparisler = await siparisleriOku();
+        const { durum } = req.query;
+
+        if (durum !== undefined) {
+            if (!DURUMLAR.includes(durum))
+                return res.status(400).json({ hata: "Gecersiz durum." });
+
+            siparisler = siparisler.filter(s => s.durum === durum);
+        }
+
+        siparisler.sort((a, b) =>
+            b.olusturmaTarihi.localeCompare(a.olusturmaTarihi)
+        );
+
+        res.json(siparisler);
+    } catch (hata) {
+        next(hata);
+    }
+});
+
+app.get("/api/siparisler/:id", async (req, res, next) => {
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isInteger(id) || id < 1)
+            return res.status(400).json({ hata: "Gecersiz ID." });
+
+        const siparisler = await siparisleriOku();
+        const siparis = siparisler.find(s => s.id === id);
+
+        if (!siparis)
+            return res.status(404).json({ hata: "Siparis bulunamadi." });
+
+        res.json(siparis);
+    } catch (hata) {
+        next(hata);
+    }
+});
+
+app.put("/api/siparisler/:id", async (req, res, next) => {
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isInteger(id) || id < 1)
+            return res.status(400).json({ hata: "Gecersiz ID." });
+
+        const siparisler = await siparisleriOku();
+        const siparis = siparisler.find(s => s.id === id);
+
+        if (!siparis)
+            return res.status(404).json({ hata: "Siparis bulunamadi." });
+
+        const yeniDurum = req.body?.durum;
+        const mevcut = DURUMLAR.indexOf(siparis.durum);
+
+        if (!DURUMLAR.includes(yeniDurum) ||
+            mevcut < 0 ||
+            DURUMLAR[mevcut + 1] !== yeniDurum)
+            return res.status(400).json({ hata: "Gecersiz durum gecisi." });
+
+        siparis.durum = yeniDurum;
+        await siparisleriYaz(siparisler);
+        res.json(siparis);
+    } catch (hata) {
+        next(hata);
+    }
+});
+
+app.delete("/api/siparisler/:id", async (req, res, next) => {
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isInteger(id) || id < 1)
+            return res.status(400).json({ hata: "Gecersiz ID." });
+
+        const siparisler = await siparisleriOku();
+        const siparis = siparisler.find(s => s.id === id);
+
+        if (!siparis)
+            return res.status(404).json({ hata: "Siparis bulunamadi." });
+
+        if (siparis.durum !== "hazirlaniyor")
+            return res.status(400).json({ hata: "Bu siparis iptal edilemez." });
+
+        await siparisleriYaz(siparisler.filter(s => s.id !== id));
+        res.status(204).end();
+    } catch (hata) {
+        next(hata);
+    }
+});
+
 app.use((req, res) => {
     res.status(404).json({ hata: "Adres bulunamadı." });
 });
