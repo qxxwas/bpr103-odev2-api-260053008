@@ -165,6 +165,64 @@ app.post("/api/urunler", async (req, res, next) => {
     }
 });
 
+app.put("/api/urunler/:id", async (req, res, next) => {
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isInteger(id) || id < 1)
+            return res.status(400).json({ hata: "Gecersiz ID." });
+
+        const urunler = await urunleriOku();
+        const index = urunler.findIndex(u => u.id === id);
+
+        if (index === -1)
+            return res.status(404).json({ hata: "Urun bulunamadi." });
+
+        const veri = req.body || {};
+        const hatalar = urunDenetle(veri);
+
+        if (hatalar.length)
+            return res.status(400).json({
+                hata: "Gecersiz urun bilgileri.",
+                ayrintilar: hatalar
+            });
+
+        urunler[index] = {
+            id,
+            ad: veri.ad.trim(),
+            kategori: veri.kategori,
+            fiyat: veri.fiyat,
+            aciklama: veri.aciklama.trim(),
+            vejetaryen: veri.vejetaryen,
+            stokta: veri.stokta
+        };
+
+        await urunleriYaz(urunler);
+        res.json(urunler[index]);
+    } catch (hata) {
+        next(hata);
+    }
+});
+
+app.delete("/api/urunler/:id", async (req, res, next) => {
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isInteger(id) || id < 1)
+            return res.status(400).json({ hata: "Gecersiz ID." });
+
+        const urunler = await urunleriOku();
+
+        if (!urunler.some(u => u.id === id))
+            return res.status(404).json({ hata: "Urun bulunamadi." });
+
+        await urunleriYaz(urunler.filter(u => u.id !== id));
+        res.status(204).end();
+    } catch (hata) {
+        next(hata);
+    }
+});
+
 app.use((req, res) => {
     res.status(404).json({ hata: "Adres bulunamadı." });
 });
