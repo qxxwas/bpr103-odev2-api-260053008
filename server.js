@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import { urunleriOku, urunleriYaz } from "./depo.js";
+import { urunleriOku, urunleriYaz, siparisleriOku, siparisleriYaz } from "./depo.js";
 import { KATEGORILER, urunDenetle } from "./denetim.js";
 
 const app = express();
@@ -218,6 +218,74 @@ app.delete("/api/urunler/:id", async (req, res, next) => {
 
         await urunleriYaz(urunler.filter(u => u.id !== id));
         res.status(204).end();
+    } catch (hata) {
+        next(hata);
+    }
+});
+
+app.post("/api/siparisler", async (req, res, next) => {
+    try {
+        const { masaNo, kalemler } = req.body || {};
+        const hatalar = [];
+        const urunler = await urunleriOku();
+        const yeniKalemler = [];
+        const kullanilan = new Set();
+
+        if (!Number.isInteger(masaNo) || masaNo < 1 || masaNo > 30)
+            hatalar.push("Masa numarasi 1-30 arasinda olmalidir.");
+
+        if (!Array.isArray(kalemler) || !kalemler.length) {
+            hatalar.push("Sepet bos olamaz.");
+        } else {
+            kalemler.forEach((kalem, index) => {
+                const sira = `${index + 1}. kalem: `;
+                const { urunId, adet } = kalem || {};
+                const urun = urunler.find(u => u.id === urunId);
+
+                if (!urun)
+                    hatalar.push(sira + "Urun bulunamadi.");
+                else if (!urun.stokta)
+                    hatalar.push(sira + "Urun stokta yok.");
+
+                if (!Number.isInteger(adet) || adet < 1 || adet > 10)
+                    hatalar.push(sira + "Adet 1-10 arasinda olmalidir.");
+
+                if (kullanilan.has(urunId))
+                    hatalar.push(sira + "Ayni urun tekrar eklenemez.");
+
+                kullanilan.add(urunId);
+
+                if (urun && Number.isInteger(adet) && adet >= 1 && adet <= 10) {
+                    yeniKalemler.push({
+                        urunId,
+                        ad: urun.ad,
+                        adet,
+                        birimFiyat: urun.fiyat,
+                        araToplam: Math.round(urun.fiyat * adet * 100) / 100
+                    });
+                }
+            });
+        }
+
+        if (hatalar.length)
+            return res.status(400).json({
+                hata: "Gecersiz siparis.",
+                ayrintilar: hatalar
+            });
+
+        const siparisler = await siparisleriOku();
+        const siparis = {
+            id: Math.max(0, ...siparisler.map(s => s.id)) + 1,
+            masaNo,
+            kalemler: yeniKalemler,
+            toplam: Math.round(yeniKalemler.reduce((t, k) => t + k.araToplam, 0) * 100) / 100,
+            durum: "hazirlaniyor",
+            olusturmaTarihi: new Date().toISOString()
+        };
+
+        siparisler.push(siparis);
+        await siparisleriYaz(siparisler);
+        res.status(201).json(siparis);
     } catch (hata) {
         next(hata);
     }
